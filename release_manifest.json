@@ -1,42 +1,25 @@
 {
-  "version": "v1.1.1-resubmit",
+  "version": "v2.0.0",
   "publication_status": "release",
-  "doi": "10.5281/zenodo.23607419",
+  "doi": "10.5281/zenodo.24110018",
+  "repository": "https://github.com/thuzhangh25/BGEMS",
   "previous_release": {
-    "version": "v1.1.0-resubmit",
-    "doi": "10.5281/zenodo.23230495",
+    "version": "v1.1.1-resubmit",
+    "doi": "10.5281/zenodo.23607419",
     "data_archive_reused_byte_identically": true
   },
-  "repository": "https://github.com/thuzhangh25/BGEMS",
   "records": {
-    "code": 12,
+    "code": 20,
     "data": 4166,
-    "total": 4178
-  },
-  "inherited_verification": {
-    "applies_to": "v1.1.0-resubmit numerical research",
-    "details": {
-      "offline_tests": true,
-      "offline_missions": 12,
-      "quick_full_png_equal": {
-        "regional_allocation.png": true,
-        "configuration.png": true,
-        "controllers.png": true,
-        "economics.png": true,
-        "catalogue_scaling.png": true,
-        "robustness.png": true,
-        "temperature_perturbation.png": true,
-        "indoor.png": true,
-        "qinling_fleece_controllers.png": true
-      }
-    }
+    "total": 4186,
+    "new_mechanism_records": 8,
+    "new_variant_records": 4
   },
   "verification": {
-    "nine_figure_groups_rendered": true,
-    "numerical_artists_unchanged": true,
-    "two_target_figures_match_manuscript_pixels": true,
-    "unchanged_other_pngs": 7,
-    "scientific_simulations_rerun": false
+    "original_four_anchor_max_numeric_difference": 0.0,
+    "isolated_eight_trajectory_replay_exact": true,
+    "operation_tests_passed": 17,
+    "historical_full_study_rerun": false
   },
   "packages": [
     {
@@ -44,8 +27,8 @@
       "files_sha256": {
         ".gitignore": "db1262f8abdc1f4cb41ce7c89c050bf81607dbdf2bdf9af17b80d460430e76f7",
         "LICENSE": "81535b744c6f2d33b071a0f4763a49fa0226d64f994c693a936a61728915dca4",
-        "README.md": "23e7207a092dbdd3f361516b8fa693abdee339e07bdbd7df151aa055bfe60d2d",
-        "RELEASE.md": "56c6d8f14a0b06818c89928dc621e087cb17b0f5124246b9f13ccfdc3d1598de",
+        "README.md": "55573171866d940c4d6915632e61f375213141571486816b4dd9c4e155d77be5",
+        "RELEASE.md": "040c19ff8d25c672c353ed446c646edf43ee27e9c63888b1f964ef2dcf0fb9f6",
         "data/experiments/0521_pad_air.csv": "ab7cd6ca554f949bfb4dca450cd09c43f18e066f839edc6529fc175840070a8c",
         "data/experiments/0521_pad_fleece_center.csv": "120ec4349631478799f012691240bf238efdadef083297324ef77b4907ecf18a",
         "data/experiments/0521_pad_fleece_edge.csv": "2e532f01e5ec72006739c4491abed923843e54f08137e49fc755eb60c887d9b7",
@@ -70,6 +53,18 @@
         "data/weather/weather_sources.json": "5b15fc62e1748f7b4cfdfa0aa17e6326abc6590b01d68d204d95bf7bfc65f930",
         "environment.json": "a4837d41f7e4c5f00dee0bc3f51690fea40ddba95596b071d4d2a79711de99ca",
         "output/evaluation/study/evidence.json": "46992c83ce012d78896b8c6a47170858bb1c4ca483fa59ce531fc13f54e74bf0",
+        "output/experiments/control_mechanisms/control_mechanisms.pdf": "16f0bc3370c52074b4af0a208f625c4fbb6e984e304363bc02b70f7a3f60b820",
+        "output/experiments/control_mechanisms/control_mechanisms.png": "fa1619601af26a94108158d994a3c83cc2588185448dc16da8d73dc7d7584622",
+        "output/experiments/control_mechanisms/pid/run.json": "b739dea94f50bd86726cae7c2c7677a6b5c4a592f1cc369d1d7b135af45e490b",
+        "output/experiments/control_mechanisms/pid_regional/run.json": "524edd48aa1a713c469f9f6f5cf85a8207cb1810bc283302f9277503afd97e39",
+        "output/experiments/control_mechanisms/protocol.json": "0b4f5ddfa6628e8eb28954ab08569b686dab11879132bad48e9c543be20e9608",
+        "output/experiments/control_mechanisms/rbc/run.json": "b7f25f5aaf0a0ecffecf25a332eef61d49097330e1baa1ebb409cfb53c2a1321",
+        "output/experiments/control_mechanisms/rbc_regional/run.json": "aec0e5526b5a79f2e8498b7e6fff451b1b1c77199152432d1d361b35c1244135",
+        "output/experiments/control_mechanisms/rhc/run.json": "e236b0ca55434b14fb6e8537948c41cc9d9105d1454d03898139609ee97c8f17",
+        "output/experiments/control_mechanisms/rhc_coupled/run.json": "ef47a7ae7bc763857f5ce639f3b4e341e381c3e8e709c1581c498afc491af531",
+        "output/experiments/control_mechanisms/summary.json": "b715024c8e1ebab1a0bed24d18feb0f09fa84b94b9a22c26c1dbadc6ad1814e4",
+        "output/experiments/control_mechanisms/tacs/run.json": "e6ee9edca454054c6072b2f5372be5886bda7a158dd93e7dcca8dc0954b60469",
+        "output/experiments/control_mechanisms/tacs_regional/run.json": "b8702f1687598aa4132efb072774e275f84335c147f71e0a8f2f70bed8c9e383",
         "output/results/batch.json": "388bcc5007c07d6def59526899fb3d463dbc75737706db29ddf8a2a64aec4cba",
         "output/results/plan.json": "93709de8b679507ed59aecec274427cdbc5ab44fb405d6461b65d20817fe90f5",
         "output/results/s1_20260101/candidates.json": "0e60a45d2548712cf9946cd0088c3520b999ab53f6bc92292ad46201a22c016b",
@@ -103,9 +98,10 @@
         "requirements.txt": "f116f4ad1af1da67295716d32db29621efd2502fd3a6c9dcd7ceccb7d41b0014",
         "scripts/__init__.py": "f33552cbb079ff0e03ae70144a68247d7eb394ca44df2e4fed5b68de2d13b646",
         "scripts/compare.py": "fbb4edcc7219b25590a9061c322f0d16a187c771622de1a0dc49fedf699e743b",
+        "scripts/compare_control_mechanisms.py": "7c8174719e4cd21bbabc117c858a17afa871080ecd51bf9b0ce73f09f2b36098",
         "scripts/evaluate_applications.py": "5fa21bb080eda5002ed404a54dcc87df5bab154e219a0f2829b0980f42c3c407",
         "scripts/pad_temperature_response.py": "7fb0928a89de5e2b918717af5084a36af52b302fff15f2acad3e988d982d25eb",
-        "scripts/plot_results.py": "2ed90436fe99a8d453a4b36b992fa39a35abdd6377969e1fab0e312761850699",
+        "scripts/plot_results.py": "2568ed9a243f48068dbea5b1b26b415f9c49791d660352a147a5946a819de96e",
         "scripts/plot_weather_context.py": "92ae5a4cf7f2b903274f355d6e5ecd67eae913bd08d40cc8ae5f1c4256169405",
         "scripts/report_evidence.py": "cf18c13ac454dfef28650dd17832092264fa683817242f55e4d550a091d86c9f",
         "scripts/reproduce_study.py": "cadf716957427994b73e5b22714d0508c85641df68adba3e1f5880c0f39894bc",
@@ -115,7 +111,7 @@
         "src/evaluation.py": "33fbbf4ef92b828d6f5945bf58e8bbe2cccf289d9f5d2a5597da1c0bdf8316c3",
         "src/inputs.py": "666aec5a2880599b072f502f40ed1b91ac5a7109db21e309abf13e131fab7273",
         "src/modeling.py": "fe5ef529d438b5e12b70a7125b688b01ff473ac0cccb6971584ab432876fe121",
-        "src/operation.py": "9a811c6880c37e162b261f2f65f948ce39ce2bae975f10f371cd5dfe8c22199c",
+        "src/operation.py": "8cf063dec2f80d3339f177d3178aeaa72319fc8ab6155c07c131cf8731920d6c",
         "src/run.py": "0cbd81cb56ebdd76232eefe54a1e375ad94c7b267e1d0b0a7bcff18746a5ac08",
         "src/weather.py": "463d4f66eb36d95b871897246f6ac806e927d56d312bd0e407d8d1177e890b28",
         "tests/test_applications.py": "5ae20d0b2dae710dd4ab7109da6758fb4a7cf7b05e7db450e2196fb118ac3295",
@@ -124,7 +120,7 @@
         "tests/test_evaluation.py": "1c2e9bf20543f089be79017b3b4f5823646dc44d3d9ae8800939528dc9030741",
         "tests/test_inputs.py": "14376440cfaeaa0e4d56b0921668cd8beb0bf2092bf5bd7465ff1476b602d29f",
         "tests/test_modeling.py": "a9154952665c9f5b571ee9d1337bb46ac21203aafe169d04a2598929493d7035",
-        "tests/test_operation.py": "ad5cb20227279952d47353d0e1890fb79e9f392e2cd1cb9a44916c7c413ccd46",
+        "tests/test_operation.py": "e7bff494d776df8409ee37ac228b8e20e27781365729d6d3ebb9e3ab23125068",
         "tests/test_report_evidence.py": "5f50b7d6256a469a87b88aa84b93a578a7c8397e94a53715e5c5650a87772746",
         "tests/test_run.py": "3ca34b3df9cbc81376d712f9fc9d1bf6c2f69a693702c3afd10c51046d833b43",
         "tests/test_weather.py": "43b395168127cd0c72b5adbe273ef888df5a58c82509edbdefb2b6606c034dbe"

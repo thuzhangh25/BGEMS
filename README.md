@@ -1,12 +1,10 @@
 # BGEMS
 
-BGEMS (Body Grid End-to-End Management System) is a scenario-driven configuration and control framework for wearable thermal management, linking regional heating demand, finite hardware configuration and predictive operation. Receding horizon control (RHC) coordinates regional heating with state-of-charge (SOC)-weighted discharge costs and remaining-load reserves. Comparisons with rule-based control (RBC), proportional–integral–derivative (PID) control and thermal adaptive control strategy (TACS) evaluate three scenarios, paired perturbations, catalogue scaling, rental returns and building-electricity savings.
+BGEMS (Body Grid End-to-End Management System) is a scenario-driven framework linking regional wearable-heating demand, finite hardware configuration and predictive operation. Receding horizon control (RHC) coordinates regional heating with state-of-charge (SOC)-weighted discharge costs and remaining-load reserves. Comparisons with rule-based control (RBC), proportional–integral–derivative (PID) control and thermal adaptive control strategy (TACS) evaluate three scenarios, paired perturbations, catalogue scaling, rental returns and building-electricity savings.
 
 **Reproduce numerical results and data-derived figures from the supplied inputs and simulation records.**
 
-Version: **v1.1.1-resubmit**. Code: https://github.com/thuzhangh25/BGEMS/tree/v1.1.1-resubmit . Code and research-data archive: https://doi.org/10.5281/zenodo.23607419 . Extract this version's code and data archives into the same directory to reproduce the study results.
-
-This presentation-only update moves the Fig. 9(a) legend above the bars and refines its layout, and changes the Fig. 12 axis wording to net building-electricity savings. Numerical inputs, simulation records and results are unchanged. The previous GitHub tag and Zenodo version remain available for the earlier figure presentation.
+Release: **v2.0.0**. Code: https://github.com/thuzhangh25/BGEMS/tree/v2.0.0 . Code and research data: https://doi.org/10.5281/zenodo.24110018 . The frozen v1.1.1-resubmit baseline remains at https://doi.org/10.5281/zenodo.23607419 . Extract the code and data archives into the same directory to reproduce all study results.
 
 ## Install
 
@@ -149,6 +147,25 @@ The formal comparison uses 1000 paired samples and seed 42. Monte Carlo settings
 - RHC optimizes core, distal and other regional groups sequentially, locks their attained values and optimizes the remaining horizon objective.
 - The 0.80 line is a retrospective mean-score reference. The down top uses a whole-body equivalent thermal resistance.
 - Benchtop records characterize local temperature responses. Regional heat-transfer factors, rental conditions and building properties are specified in the model inputs.
+
+## Regional-allocation mechanism comparison
+
+The v2.0.0 candidate adds a fixed-hardware comparison without changing the default
+four-controller study. From the repository root:
+
+```bash
+python3 -m scripts.compare_control_mechanisms --baseline-dir output/results/s2_20250715 --output-dir reproduced/control_mechanisms
+```
+
+The new output directory must not already exist. Four original controllers are
+replayed against their frozen records before three feedback-plus-regional
+variants and one coupled-command RHC variant are evaluated. The figure uses PID
+as the prespecified feedback representative: original PID, regionally allocated
+PID, original RHC and coupled RHC. Each policy retains its own closed-loop state.
+The original RHC demand caps remain in the coupled variant; the tightest cap
+therefore limits its common duty cycle. Differences between PID with allocation
+and RHC are policy comparisons, not an isolated estimate of future-information
+benefit. Records report validity and completion separately.
 
 ## Licences and citation
 

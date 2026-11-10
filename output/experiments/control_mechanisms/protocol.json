@@ -1,0 +1,49 @@
+{
+  "schema": "bgems-mechanism-protocol-v1",
+  "release_candidate": "v2.0.0",
+  "baseline_version": "v1.1.1-resubmit",
+  "baseline_doi": "10.5281/zenodo.23607419",
+  "scenario": "Muztagh Ata",
+  "fixed_configuration": [
+    7,
+    1,
+    0
+  ],
+  "duration_h": 12,
+  "dt_h": 0.1,
+  "initial_soc": 1.0,
+  "variants": [
+    "rbc",
+    "pid",
+    "tacs",
+    "rhc",
+    "rbc_regional",
+    "pid_regional",
+    "tacs_regional",
+    "rhc_coupled"
+  ],
+  "preselected_figure_variants": {
+    "A": "pid",
+    "B": "pid_regional",
+    "C": "rhc",
+    "D": "rhc_coupled"
+  },
+  "regional_feedback": "Original feedback command and state update; current-step production LP allocates no more than the original requested body electrical power under regional priorities and all shared limits. Unused budget is not forced to be consumed.",
+  "coupled_rhc": "Original forecast and objective; equality of PWM across installed body regions imposed inside the production LP, retaining regional demand caps. Tightest cap can limit common duty.",
+  "metrics": [
+    "complete comfort_score trajectory",
+    "complete SOC trajectory",
+    "mean_comfort",
+    "terminal_soc"
+  ],
+  "attribution_limit": "Regional changes are directly paired; between-policy residual is not prediction alone because feedback law and power-budget decisions differ. No additive contribution percentages or universal controller claims.",
+  "environment": {
+    "python": "3.13.13",
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.9"
+  },
+  "frozen_inputs": "output/results/s2_20250715/{rbc,pid,tacs,rhc}/run.json",
+  "command": "python3 -m scripts.compare_control_mechanisms --baseline-dir output/results/s2_20250715 --output-dir output/mechanism-replay",
+  "record_identity": "New records identify actual execution sources; historical records preserve historical identities. Packaging version does not rewrite simulation provenance."
+}

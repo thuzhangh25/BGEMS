@@ -160,7 +160,7 @@ def plot_trajectories(evidence, output_dir):
     return artifacts
 
 
-def plot_study(evidence, output_dir):
+def plot_study(evidence, output_dir, *, controllers_only=False):
     """Render the specified finite study from one self-contained numeric export."""
     if evidence.get('schema') != 'bgems-study-results-v1':
         raise ValueError('Expected the specified paper evidence schema.')
@@ -291,6 +291,9 @@ def plot_study(evidence, output_dir):
                 axes_style(axes[index, column], 'Elapsed time (h)', ylabel,
                            f'{chr(97+2*index+column)}) {names[scenario]}')
                 axes[index, column].set_ylim(-.02, 1.05)
+                if scenario == 3:
+                    axes[index, column].set_xticks(np.arange(0, 15, 2))
+                    axes[index, column].set_xlim(-.7, 14.7)
             axes[index, 1].axhline(.05, color='black', linestyle='--', linewidth=.8)
         legend(fig, axes[0, 0])
         save(fig, 'controllers', True)
@@ -305,12 +308,14 @@ def plot_study(evidence, output_dir):
         for index, ylabel in enumerate(('Localized thermal-\ncomfort score', 'SOC')):
             axes_style(axes[index], 'Elapsed time (h)', ylabel,
                        f'{chr(97+index)}) Qinling fixed fleece jumpsuit')
-            axes[index].set_xlim(0, 14)
+            axes[index].set_xlim(-.7, 14.7)
             axes[index].set_xticks(np.arange(0, 15, 2))
             axes[index].set_ylim(-.02, 1.05)
         axes[1].axhline(.05, color='black', linestyle='--', linewidth=.8)
         legend(fig, axes[0])
         save(fig, 'qinling_fleece_controllers', True)
+        if controllers_only:
+            return artifacts
 
         stressed = records('experiments/stress/s2/temperature_-5/')
         unperturbed = records('results/s2_')

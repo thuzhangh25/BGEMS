@@ -185,7 +185,10 @@ def make_forecast(config, garment, actual):
     return provider
 
 
-def solve_rhc(soc, forecast, hardware, settings, parameters, deg_weights=None, *, remaining_h):
+def solve_rhc(
+    soc, forecast, hardware, settings, parameters, deg_weights=None, *, remaining_h,
+    body_power_budget_w=None, coupled_regions=False,
+):
     """Eqs. (12)--(19): sequential regional priorities and reserve-constrained LP.
 
     The configured tangents approximate the quadratic low-SOC penalty.
@@ -214,6 +217,10 @@ def solve_rhc(soc, forecast, hardware, settings, parameters, deg_weights=None, *
             'reason': domain_issue, 'optimizer_calls': 0, 'solver_seconds': 0.0,
         }
     rated = np.asarray(hardware['rated_powers_w']) * hardware['mask']
+    if body_power_budget_w is not None and (
+        not math.isfinite(body_power_budget_w) or body_power_budget_w < 0
+    ):
+        raise ValueError('Body power budget must be finite and nonnegative.')
     effective = rated * hardware['efficiencies']
     areas = np.asarray(hardware['regional_areas_m2'])
     fractions = areas / areas.sum()
@@ -268,6 +275,12 @@ def solve_rhc(soc, forecast, hardware, settings, parameters, deg_weights=None, *
                 (0.0, None),
             ]
         )
+        if body_power_budget_w is not None:
+            upper([(b + j, rated[j]) for j in range(12)], body_power_budget_w)
+        if coupled_regions:
+            installed = np.flatnonzero(np.asarray(hardware['mask']))
+            for j in installed[1:]:
+                equality([(b + int(j), 1.0), (b + int(installed[0]), -1.0)], 0.0)
         for j in range(12):
             if demand[k] > 0:
                 upper([(b + 12 + j, local[j]), (b + j, -effective[j])], 0.0)
@@ -449,6 +462,9 @@ def simulate(
     controller,
     parameters,
     forecast_provider=None,
+    *,
+    baseline_allocator=None,
+    rhc_solver=None,
 ):
     """Run one specified policy; retain N actions / N+1 states or a real prefix."""
     if controller not in CONTROLLERS:
@@ -513,7 +529,7 @@ def simulate(
                 guess = guess[:horizon]
                 guess[0] = soc
                 bands = np.where(guess < 0.2, 1.0, np.where(guess < 0.5, 0.5, 0.2))
-            decision = solve_rhc(
+            decision = (rhc_solver or solve_rhc)(
                 soc, prediction, hardware, settings, parameters['rhc'], bands,
                 remaining_h=(n - k) * dt,
             )
@@ -545,6 +561,20 @@ def simulate(
             command = np.asarray(hardware['mask'], dtype=float) * (
                 power / maximum if maximum > 0 else 0.0
             )
+            if baseline_allocator is not None:
+                decision = baseline_allocator(
+                    soc, observation, power, hardware, settings, parameters['rhc'],
+                    remaining_h=(n - k) * dt,
+                )
+                calls += decision['optimizer_calls']
+                seconds += decision['solver_seconds']
+                if not decision['success']:
+                    failure = {
+                        'kind': decision['failure_kind'], 'reason': decision['reason'],
+                        'step': k, 'time_h': k * dt,
+                    }
+                    break
+                command = decision['command_pwm']
         step = execute_action(
             soc, command, observation['air_c'], observation['pv_w'], hardware, settings,
             remaining_h=(n - k) * dt,

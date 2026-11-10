@@ -87,6 +87,31 @@ def replay(actual, hw=None, cfg=None, controller='rhc', soc=0.8):
 
 
 class OperationTests(unittest.TestCase):
+    def test_regional_budget_preserves_power_limit_and_zero_command(self):
+        hw = hardware()
+        for budget in (0.0, 2.0):
+            decision = operation.solve_rhc(
+                .8, forcing([12.0]), hw, settings(), parameters()['rhc'],
+                remaining_h=1.0, body_power_budget_w=budget,
+            )
+            self.assertTrue(decision['success'])
+            power = np.dot(hw['rated_powers_w'], decision['command_pwm'])
+            self.assertLessEqual(power, budget + 1e-7)
+            self.assertAlmostEqual(power, budget, places=5)
+
+    def test_coupling_respects_tightest_regional_cap_and_mask(self):
+        hw = hardware()
+        hw['rated_powers_w'][0] = 2.0
+        hw['mask'][-1] = 0.0
+        decision = operation.solve_rhc(
+            .8, forcing([6.0]), hw, settings(), parameters()['rhc'],
+            remaining_h=1.0, coupled_regions=True,
+        )
+        self.assertTrue(decision['success'])
+        command = decision['command_pwm']
+        np.testing.assert_allclose(command[:-1], .25, atol=2e-6)
+        self.assertEqual(command[-1], 0.0)
+
     def test_electrical_load_does_not_use_heat_transfer_efficiency(self):
         hw = hardware()
         hw['efficiencies'][:] = 0.2
