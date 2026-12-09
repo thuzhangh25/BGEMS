@@ -170,3 +170,5 @@ benefit. Records report validity and completion separately.
 ## Licences and citation
 
 Software: Apache-2.0 (`LICENSE`). Authors' data: CC BY 4.0. Retain third-party weather attribution. See [RELEASE.md](RELEASE.md), `release_manifest.json` and archive checksums for contents, source identities and verification details.
+
+Paper: Zhang H, Bai X, Chang X, Zhang J, Zhang X. BGEMS: An end-to-end body grid configuration and control framework for wearable thermal management. *Applied Energy*. 2027;429:129437. [https://doi.org/10.1016/j.apenergy.2026.129437](https://doi.org/10.1016/j.apenergy.2026.129437).
